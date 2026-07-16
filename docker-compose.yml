@@ -1,0 +1,52 @@
+name: investment-management
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: ims_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_DATABASE:-investment_management}
+      POSTGRES_USER: ${DB_USERNAME:-ims}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-secret}
+    ports:
+      - "${DB_PORT:-5432}:5432"
+    volumes:
+      - ims_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USERNAME:-ims} -d ${DB_DATABASE:-investment_management}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # Optional: a Postgres instance dedicated to the test suite so tests never
+  # touch development data. Laravel's phpunit.xml points DB_DATABASE at this.
+  postgres_test:
+    image: postgres:16-alpine
+    container_name: ims_postgres_test
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: investment_management_test
+      POSTGRES_USER: ${DB_USERNAME:-ims}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-secret}
+    ports:
+      - "${DB_TEST_PORT:-5433}:5432"
+    volumes:
+      - ims_pgdata_test:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USERNAME:-ims} -d investment_management_test"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  mailpit:
+    image: axllent/mailpit:latest
+    container_name: ims_mailpit
+    restart: unless-stopped
+    ports:
+      - "${MAIL_PORT:-1025}:1025"
+      - "${MAILPIT_UI_PORT:-8025}:8025"
+
+volumes:
+  ims_pgdata:
+  ims_pgdata_test:

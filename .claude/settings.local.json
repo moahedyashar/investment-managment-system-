@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(composer create-project \"laravel/laravel:^11.0\" . --no-interaction)",
+      "PowerShell($env:DB_DATABASE=\"investment_management\"; $env:DB_USERNAME=\"ims\"; $env:DB_PASSWORD=\"secret\"; docker compose up -d postgres postgres_test mailpit; Write-Output \"=== Containers ===\"; docker ps --format \"table {{.Names}}\\\\t{{.Status}}\\\\t{{.Ports}}\")",
+      "PowerShell($paths = @\\(\"C:\\\\Program Files\\\\Docker\\\\Docker\\\\Docker Desktop.exe\", \"$env:LOCALAPPDATA\\\\Docker\\\\Docker Desktop.exe\"\\); $exe = $paths | Where-Object { Test-Path $_ } | Select-Object -First 1; if \\($exe\\) { Write-Output \"Starting: $exe\"; Start-Process $exe } else { Write-Output \"Docker Desktop.exe not found in expected locations\"; Get-ChildItem \"C:\\\\Program Files\\\\Docker\" -ErrorAction SilentlyContinue | Select-Object FullName })"
+    ]
+  }
+}

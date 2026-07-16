@@ -1,0 +1,59 @@
+@import url('https://fonts.bunny.net/css?family=inter:400,500,600,700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    html {
+        @apply antialiased;
+    }
+
+    [x-cloak] {
+        display: none !important;
+    }
+
+    body {
+        @apply bg-slate-50 text-navy-900 dark:bg-navy-950 dark:text-slate-100;
+        font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    }
+}
+
+/*
+ | Shared portal component classes. Blade components in
+ | resources/views/components/* lean on these so markup stays terse and the
+ | fintech look stays consistent. Keep this list small and semantic.
+ */
+@layer components {
+    .ims-card {
+        @apply rounded-xl border border-slate-200 bg-white shadow-sm dark:border-navy-800 dark:bg-navy-900;
+    }
+
+    .ims-btn {
+        @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60;
+    }
+
+    .ims-btn-primary {
+        @apply ims-btn bg-navy-700 text-white hover:bg-navy-800 focus-visible:ring-navy-600;
+    }
+
+    .ims-btn-secondary {
+        @apply ims-btn border border-slate-300 bg-white text-navy-800 hover:bg-slate-50 focus-visible:ring-navy-500 dark:border-navy-700 dark:bg-navy-900 dark:text-slate-100 dark:hover:bg-navy-800;
+    }
+
+    .ims-btn-accent {
+        @apply ims-btn bg-accent-500 text-navy-950 hover:bg-accent-400 focus-visible:ring-accent-500;
+    }
+
+    .ims-badge {
+        @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ring-inset;
+    }
+
+    .ims-input {
+        @apply block w-full rounded-lg border-slate-300 text-sm shadow-sm focus:border-navy-500 focus:ring-navy-500 dark:border-navy-700 dark:bg-navy-900 dark:text-slate-100;
+    }
+
+    .ims-label {
+        @apply block text-sm font-medium text-navy-800 dark:text-slate-200;
+    }
+}
